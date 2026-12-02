@@ -316,6 +316,82 @@
 		.demo-box .bump-card.tpl-minimal { border-left-color: var(--demo-accent); background: #ffffff; }
 		.demo-box.is-dark .bump-card.tpl-minimal { background: #162033; border-color: rgba(255, 255, 255, 0.12); border-left-color: var(--demo-accent); }
 
+		/* Demo Multi-Bump Layouts (Compact List & Carousel) */
+		.demo-layout-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+		.demo-layout-tab {
+			flex: 1;
+			padding: 6px 8px;
+			font-size: 11px;
+			font-weight: 700;
+			border-radius: 7px;
+			border: 1px solid var(--border);
+			background: #ffffff;
+			color: #475569;
+			cursor: pointer;
+			transition: all 0.15s ease;
+		}
+		.demo-layout-tab.active { background: var(--demo-accent, var(--accent)); color: #ffffff; border-color: transparent; }
+		.demo-box.is-dark .demo-layout-tab { background: #1e293b; color: #cbd5e1; border-color: rgba(255, 255, 255, 0.12); }
+		.demo-box.is-dark .demo-layout-tab.active { background: var(--demo-accent, var(--accent)); color: #ffffff; }
+
+		.demo-compact-box {
+			margin: 12px 0;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: #ffffff;
+			overflow: hidden;
+		}
+		.demo-compact-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 9px 12px;
+			background: #f8fafc;
+			border-bottom: 1px solid var(--border);
+			font-size: 12px;
+			font-weight: 700;
+		}
+		.demo-compact-count { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #475569; }
+		.demo-compact-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			padding: 9px 12px;
+			border-bottom: 1px solid #f1f5f9;
+			cursor: pointer;
+			font-size: 13px;
+			transition: background 0.15s ease;
+		}
+		.demo-compact-row:last-child { border-bottom: none; }
+		.demo-compact-row:hover { background: #f8fafc; }
+		.demo-compact-row.added { background: var(--demo-bg, #f0fdf4); }
+		.demo-compact-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+		.demo-compact-left input { width: 16px; height: 16px; accent-color: var(--demo-accent, var(--accent)); flex-shrink: 0; cursor: pointer; }
+		.demo-compact-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.demo-compact-price { flex-shrink: 0; font-size: 12px; }
+		.demo-compact-price del { color: #94a3b8; margin-right: 4px; }
+		.demo-compact-price strong { color: var(--demo-accent, var(--accent)); }
+
+		.demo-carousel-wrap { margin: 12px 0; }
+		.demo-carousel-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
+		.demo-carousel-nav { display: flex; align-items: center; gap: 6px; }
+		.demo-carousel-btn {
+			width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+			background: #ffffff; color: var(--ink); font-size: 15px; line-height: 1; cursor: pointer;
+		}
+		.demo-carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+		.demo-carousel-dot { width: 7px; height: 7px; border-radius: 999px; border: none; padding: 0; background: #cbd5e1; cursor: pointer; transition: all 0.15s ease; }
+		.demo-carousel-dot.active { width: 18px; background: var(--demo-accent, var(--accent)); }
+
+		.demo-box.is-dark .demo-compact-box { background: #162033; border-color: rgba(255, 255, 255, 0.12); }
+		.demo-box.is-dark .demo-compact-head { background: #1e293b; border-bottom-color: rgba(255, 255, 255, 0.12); color: #f8fafc; }
+		.demo-box.is-dark .demo-compact-count { background: #334155; color: #e2e8f0; }
+		.demo-box.is-dark .demo-compact-row { border-bottom-color: rgba(255, 255, 255, 0.08); color: #f8fafc; }
+		.demo-box.is-dark .demo-compact-row:hover { background: #1e293b; }
+		.demo-box.is-dark .demo-compact-row.added { background: rgba(22, 163, 74, 0.14); }
+		.demo-box.is-dark .demo-carousel-btn { background: #1e293b; color: #f8fafc; border-color: rgba(255, 255, 255, 0.15); }
+
 		/* Sections */
 		section { padding: 78px 0; }
 		section.alt { background: #f8fafc; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -488,7 +564,12 @@
 					</div>
 					<button type="button" class="demo-dark-btn" id="demo-dark-toggle">🌙 Dark Mode</button>
 				</div>
-				<div class="demo-tabs" role="tablist" aria-label="Bumpex Card Styles">
+				<div class="demo-layout-tabs" role="tablist" aria-label="Bumpex Layout Modes">
+					<button type="button" class="demo-layout-tab active" data-demo-layout="single">Single Card</button>
+					<button type="button" class="demo-layout-tab" data-demo-layout="compact">Compact List</button>
+					<button type="button" class="demo-layout-tab" data-demo-layout="carousel">Carousel Slider</button>
+				</div>
+				<div class="demo-tabs" id="demo-tpl-tabs" role="tablist" aria-label="Bumpex Card Styles">
 					<button type="button" class="demo-tab active" data-demo-tpl="classic">Classic Dashed</button>
 					<button type="button" class="demo-tab" data-demo-tpl="minimal">Modern Minimal</button>
 					<button type="button" class="demo-tab" data-demo-tpl="urgency">Urgency Banner</button>
@@ -497,20 +578,103 @@
 					<span>Minimalist Leather Wallet × 1</span>
 					<span>$64.00</span>
 				</div>
-				<div class="demo-line bump-row" id="demo-bump-line">
-					<span>Express Gift Wrapping (Bump Offer)</span>
-					<span>$4.99</span>
+				<div id="demo-bump-lines"></div>
+
+				<!-- Mode 1: Single Card -->
+				<div id="demo-view-single">
+					<div class="bump-card" id="demo-bump-card">
+						<div class="bump-badge">ONE-TIME OFFER · SAVE 37%</div>
+						<label class="bump-toggle">
+							<input type="checkbox" data-offer-id="gift" />
+							<span>Yes! Add Express Gift Wrapping to my order</span>
+						</label>
+						<div class="bump-meta">
+							<span>Premium gift box + handwritten note card.</span>
+							<span class="bump-price"><del>$7.99</del><strong>$4.99</strong></span>
+						</div>
+					</div>
 				</div>
 
-				<div class="bump-card" id="demo-bump-card">
-					<div class="bump-badge">ONE-TIME OFFER · SAVE 37%</div>
-					<label class="bump-toggle">
-						<input type="checkbox" id="demo-bump-checkbox" />
-						<span>Yes! Add Express Gift Wrapping to my order</span>
-					</label>
-					<div class="bump-meta">
-						<span>Premium gift box + handwritten note card.</span>
-						<span class="bump-price"><del>$7.99</del><strong>$4.99</strong></span>
+				<!-- Mode 2: Compact List (Pro) -->
+				<div id="demo-view-compact" hidden>
+					<div class="demo-compact-box">
+						<div class="demo-compact-head">
+							<span>Complete Your Order</span>
+							<span class="demo-compact-count">3 Offers</span>
+						</div>
+						<label class="demo-compact-row" data-compact-row="gift">
+							<span class="demo-compact-left">
+								<input type="checkbox" data-offer-id="gift" />
+								<span class="demo-compact-title">Express Gift Wrapping</span>
+							</span>
+							<span class="demo-compact-price"><del>$7.99</del><strong>$4.99</strong></span>
+						</label>
+						<label class="demo-compact-row" data-compact-row="care">
+							<span class="demo-compact-left">
+								<input type="checkbox" data-offer-id="care" />
+								<span class="demo-compact-title">Waterproof Leather Care Kit</span>
+							</span>
+							<span class="demo-compact-price"><del>$18.00</del><strong>$13.00</strong></span>
+						</label>
+						<label class="demo-compact-row" data-compact-row="warranty">
+							<span class="demo-compact-left">
+								<input type="checkbox" data-offer-id="warranty" />
+								<span class="demo-compact-title">2-Year Express Protection</span>
+							</span>
+							<span class="demo-compact-price"><del>$15.00</del><strong>$12.00</strong></span>
+						</label>
+					</div>
+				</div>
+
+				<!-- Mode 3: Carousel Slider (Pro) -->
+				<div id="demo-view-carousel" hidden>
+					<div class="demo-carousel-wrap">
+						<div class="demo-carousel-bar">
+							<span>Special Checkout Offers</span>
+							<div class="demo-carousel-nav">
+								<button type="button" class="demo-carousel-btn" id="demo-prev-btn" aria-label="Previous">&lsaquo;</button>
+								<span id="demo-slide-counter">1 / 3</span>
+								<button type="button" class="demo-carousel-btn" id="demo-next-btn" aria-label="Next">&rsaquo;</button>
+							</div>
+						</div>
+						<div class="bump-card" data-carousel-slide="0" style="margin:0;">
+							<div class="bump-badge">ONE-TIME OFFER · SAVE 37%</div>
+							<label class="bump-toggle">
+								<input type="checkbox" data-offer-id="gift" />
+								<span>Yes! Add Express Gift Wrapping</span>
+							</label>
+							<div class="bump-meta">
+								<span>Premium gift box + handwritten note card.</span>
+								<span class="bump-price"><del>$7.99</del><strong>$4.99</strong></span>
+							</div>
+						</div>
+						<div class="bump-card tpl-minimal" data-carousel-slide="1" style="margin:0;" hidden>
+							<div class="bump-badge">CHECKOUT EXCLUSIVE · SAVE $5</div>
+							<label class="bump-toggle">
+								<input type="checkbox" data-offer-id="care" />
+								<span>Add Waterproof Leather Care Kit</span>
+							</label>
+							<div class="bump-meta">
+								<span>Beeswax balm + horsehair brush kit.</span>
+								<span class="bump-price"><del>$18.00</del><strong>$13.00</strong></span>
+							</div>
+						</div>
+						<div class="bump-card tpl-urgency" data-carousel-slide="2" style="margin:0;" hidden>
+							<div class="bump-badge">RECOMMENDED · 20% OFF</div>
+							<label class="bump-toggle">
+								<input type="checkbox" data-offer-id="warranty" />
+								<span>Add 2-Year Express Protection</span>
+							</label>
+							<div class="bump-meta">
+								<span>Instant zero-deductible replacement coverage.</span>
+								<span class="bump-price"><del>$15.00</del><strong>$12.00</strong></span>
+							</div>
+						</div>
+						<div class="demo-carousel-dots">
+							<button type="button" class="demo-carousel-dot active" data-dot-idx="0" aria-label="Offer 1"></button>
+							<button type="button" class="demo-carousel-dot" data-dot-idx="1" aria-label="Offer 2"></button>
+							<button type="button" class="demo-carousel-dot" data-dot-idx="2" aria-label="Offer 3"></button>
+						</div>
 					</div>
 				</div>
 
@@ -676,33 +840,104 @@
 
 	<script>
 		(function () {
-			var cb = document.getElementById('demo-bump-checkbox');
+			var offers = {
+				gift: { name: 'Express Gift Wrapping (Bump)', price: 4.99, save: 3.00 },
+				care: { name: 'Waterproof Leather Care Kit (Bump)', price: 13.00, save: 5.00 },
+				warranty: { name: '2-Year Express Protection (Bump)', price: 12.00, save: 3.00 }
+			};
+			var selected = { gift: false, care: false, warranty: false };
+			var slideIdx = 0;
+
 			var card = document.getElementById('demo-bump-card');
-			var row = document.getElementById('demo-bump-line');
-			var total = document.getElementById('demo-total-val');
+			var linesEl = document.getElementById('demo-bump-lines');
+			var totalEl = document.getElementById('demo-total-val');
 			var savePill = document.getElementById('demo-save-pill');
 			var demoBox = document.getElementById('demo-box');
 			var darkBtn = document.getElementById('demo-dark-toggle');
 			var dots = document.querySelectorAll('.color-dot');
-			var tabs = document.querySelectorAll('[data-demo-tpl]');
-			if (!cb || !card) return;
+			var tplTabsWrap = document.getElementById('demo-tpl-tabs');
+			var tplTabs = document.querySelectorAll('[data-demo-tpl]');
+			var layoutTabs = document.querySelectorAll('[data-demo-layout]');
+			var views = {
+				single: document.getElementById('demo-view-single'),
+				compact: document.getElementById('demo-view-compact'),
+				carousel: document.getElementById('demo-view-carousel')
+			};
+			var slides = document.querySelectorAll('[data-carousel-slide]');
+			var slideDots = document.querySelectorAll('[data-dot-idx]');
+			var slideCounter = document.getElementById('demo-slide-counter');
 
-			cb.addEventListener('change', function () {
-				var added = cb.checked;
-				card.classList.toggle('added', added);
-				row.classList.toggle('show', added);
-				if (savePill) savePill.classList.toggle('show', added);
-				total.textContent = added ? '$68.99' : '$64.00';
+			function syncTotals() {
+				var sum = 64.00;
+				var saved = 0;
+				var html = '';
+				Object.keys(offers).forEach(function (id) {
+					var isOn = !!selected[id];
+					document.querySelectorAll('[data-offer-id="' + id + '"]').forEach(function (el) {
+						el.checked = isOn;
+						var parentCard = el.closest('.bump-card');
+						if (parentCard) parentCard.classList.toggle('added', isOn);
+						var compactRow = el.closest('[data-compact-row]');
+						if (compactRow) compactRow.classList.toggle('added', isOn);
+					});
+					if (isOn) {
+						sum += offers[id].price;
+						saved += offers[id].save;
+						html += '<div class="demo-line bump-row show"><span>' + offers[id].name + '</span><span>$' + offers[id].price.toFixed(2) + '</span></div>';
+					}
+				});
+				if (linesEl) linesEl.innerHTML = html;
+				if (totalEl) totalEl.textContent = '$' + sum.toFixed(2);
+				if (savePill) {
+					savePill.textContent = 'You saved $' + saved.toFixed(2) + '!';
+					savePill.classList.toggle('show', saved > 0);
+				}
+			}
+
+			document.querySelectorAll('[data-offer-id]').forEach(function (cb) {
+				cb.addEventListener('change', function () {
+					var id = cb.getAttribute('data-offer-id');
+					selected[id] = cb.checked;
+					syncTotals();
+				});
 			});
 
-			tabs.forEach(function (btn) {
+			layoutTabs.forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					var mode = btn.getAttribute('data-demo-layout');
+					layoutTabs.forEach(function (t) { t.classList.toggle('active', t === btn); });
+					Object.keys(views).forEach(function (k) {
+						if (views[k]) views[k].hidden = (k !== mode);
+					});
+					if (tplTabsWrap) tplTabsWrap.style.display = (mode === 'single') ? 'flex' : 'none';
+				});
+			});
+
+			tplTabs.forEach(function (btn) {
 				btn.addEventListener('click', function () {
 					var tpl = btn.getAttribute('data-demo-tpl');
-					tabs.forEach(function (t) { t.classList.toggle('active', t === btn); });
-					card.classList.remove('tpl-minimal', 'tpl-urgency');
-					if (tpl === 'minimal') card.classList.add('tpl-minimal');
-					if (tpl === 'urgency') card.classList.add('tpl-urgency');
+					tplTabs.forEach(function (t) { t.classList.toggle('active', t === btn); });
+					if (card) {
+						card.classList.remove('tpl-minimal', 'tpl-urgency');
+						if (tpl === 'minimal') card.classList.add('tpl-minimal');
+						if (tpl === 'urgency') card.classList.add('tpl-urgency');
+					}
 				});
+			});
+
+			function setSlide(idx) {
+				slideIdx = ((idx % slides.length) + slides.length) % slides.length;
+				slides.forEach(function (s, i) { s.hidden = (i !== slideIdx); });
+				slideDots.forEach(function (d, i) { d.classList.toggle('active', i === slideIdx); });
+				if (slideCounter) slideCounter.textContent = (slideIdx + 1) + ' / ' + slides.length;
+			}
+
+			var prevBtn = document.getElementById('demo-prev-btn');
+			var nextBtn = document.getElementById('demo-next-btn');
+			if (prevBtn) prevBtn.addEventListener('click', function () { setSlide(slideIdx - 1); });
+			if (nextBtn) nextBtn.addEventListener('click', function () { setSlide(slideIdx + 1); });
+			slideDots.forEach(function (d) {
+				d.addEventListener('click', function () { setSlide(parseInt(d.getAttribute('data-dot-idx') || '0', 10)); });
 			});
 
 			dots.forEach(function (dot) {
