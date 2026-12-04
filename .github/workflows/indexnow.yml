@@ -1,0 +1,41 @@
+name: Submit IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: 'Submit all URLs from sitemap.xml'
+        type: boolean
+        default: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Wait for GitHub Pages deployment
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Submit all URLs from sitemap (manual trigger)
+        if: github.event_name == 'workflow_dispatch' && inputs.submit_all
+        run: node scripts/submit-indexnow.js --all
+
+      - name: Submit changed HTML URLs
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.submit_all)
+        run: node scripts/submit-indexnow.js --changed "${{ github.event.before }}"
