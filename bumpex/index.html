@@ -483,6 +483,19 @@
 			font-size: 14px;
 		}
 		.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+		.foot-badges {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 14px;
+			margin-top: 22px;
+			padding-top: 20px;
+			border-top: 1px solid rgba(255, 255, 255, 0.08);
+		}
+		.foot-badges a { display: inline-flex; align-items: center; opacity: 0.92; transition: opacity 0.15s ease; }
+		.foot-badges a:hover { opacity: 1; }
+		.foot-badges img { height: 36px; width: auto; display: block; border-radius: 6px; }
 		footer a { color: #e2e8f0; }
 
 		@media (max-width: 860px) {
@@ -829,19 +842,21 @@
 	</section>
 
 	<footer>
-		<div class="container foot-row">
-			<div>© 2026 Bumpex for WooCommerce · Built by <a href="https://polash.link" target="_blank" rel="noopener noreferrer">K. Polash</a></div>
-			<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
-				<a href="https://www.saashub.com/bumpex?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=bumpex&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;">
-					<img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Bumpex badge" style="max-width:150px;height:auto;display:block;" />
-				</a>
-				<a href="https://launchnest.io/p/bumpex-for-woocommerce" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;">
-					<img src="https://launchnest.io/badge/bumpex-for-woocommerce.svg?variant=featured" alt="Bumpex for WooCommerce on LaunchNest" width="160" height="41" style="height:auto;display:block;" />
-				</a>
-				<span>
+		<div class="container">
+			<div class="foot-row">
+				<div>© 2026 Bumpex for WooCommerce · Built by <a href="https://polash.link" target="_blank" rel="noopener noreferrer">K. Polash</a></div>
+				<div>
 					<a href="./legal/">Privacy, Terms &amp; Refund Policy</a> ·
 					<a href="mailto:connect.polash@gmail.com">connect.polash@gmail.com</a>
-				</span>
+				</div>
+			</div>
+			<div class="foot-badges" aria-label="Directory listings">
+				<a href="https://www.saashub.com/bumpex?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=bumpex&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener noreferrer">
+					<img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Bumpex badge" />
+				</a>
+				<a href="https://launchnest.io/p/bumpex-for-woocommerce" target="_blank" rel="noopener">
+					<img src="https://launchnest.io/badge/bumpex-for-woocommerce.svg?variant=featured" alt="Bumpex for WooCommerce on LaunchNest" />
+				</a>
 			</div>
 		</div>
 	</footer>
