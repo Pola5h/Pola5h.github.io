@@ -476,6 +476,29 @@
 		summary { font-weight: 600; cursor: pointer; font-size: 15px; }
 		details p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 
+		.badges-strip {
+			background: #f8fafc;
+			border-top: 1px solid var(--border);
+			padding: 26px 0;
+		}
+		.badges-inner {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 16px 20px;
+		}
+		.badges-label {
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--muted);
+		}
+		.badges-inner a { display: inline-flex; align-items: center; transition: transform 0.15s ease, opacity 0.15s ease; }
+		.badges-inner a:hover { transform: translateY(-1px); opacity: 0.95; }
+		.badges-inner img { height: 40px; width: auto; display: block; border-radius: 7px; }
+
 		footer {
 			background: #0b1120;
 			color: #94a3b8;
@@ -483,19 +506,6 @@
 			font-size: 14px;
 		}
 		.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-		.foot-badges {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: center;
-			gap: 14px;
-			margin-top: 22px;
-			padding-top: 20px;
-			border-top: 1px solid rgba(255, 255, 255, 0.08);
-		}
-		.foot-badges a { display: inline-flex; align-items: center; opacity: 0.92; transition: opacity 0.15s ease; }
-		.foot-badges a:hover { opacity: 1; }
-		.foot-badges img { height: 36px; width: auto; display: block; border-radius: 6px; }
 		footer a { color: #e2e8f0; }
 
 		@media (max-width: 860px) {
@@ -841,22 +851,24 @@
 		</div>
 	</section>
 
+	<div class="badges-strip" aria-label="Featured and approved directories">
+		<div class="container badges-inner">
+			<span class="badges-label">Featured On</span>
+			<a href="https://www.saashub.com/bumpex?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=bumpex&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener noreferrer">
+				<img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Bumpex badge" />
+			</a>
+			<a href="https://launchnest.io/p/bumpex-for-woocommerce" target="_blank" rel="noopener">
+				<img src="https://launchnest.io/badge/bumpex-for-woocommerce.svg?variant=featured" alt="Bumpex for WooCommerce on LaunchNest" />
+			</a>
+		</div>
+	</div>
+
 	<footer>
-		<div class="container">
-			<div class="foot-row">
-				<div>© 2026 Bumpex for WooCommerce · Built by <a href="https://polash.link" target="_blank" rel="noopener noreferrer">K. Polash</a></div>
-				<div>
-					<a href="./legal/">Privacy, Terms &amp; Refund Policy</a> ·
-					<a href="mailto:connect.polash@gmail.com">connect.polash@gmail.com</a>
-				</div>
-			</div>
-			<div class="foot-badges" aria-label="Directory listings">
-				<a href="https://www.saashub.com/bumpex?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=bumpex&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener noreferrer">
-					<img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Bumpex badge" />
-				</a>
-				<a href="https://launchnest.io/p/bumpex-for-woocommerce" target="_blank" rel="noopener">
-					<img src="https://launchnest.io/badge/bumpex-for-woocommerce.svg?variant=featured" alt="Bumpex for WooCommerce on LaunchNest" />
-				</a>
+		<div class="container foot-row">
+			<div>© 2026 Bumpex for WooCommerce · Built by <a href="https://polash.link" target="_blank" rel="noopener noreferrer">K. Polash</a></div>
+			<div>
+				<a href="./legal/">Privacy, Terms &amp; Refund Policy</a> ·
+				<a href="mailto:connect.polash@gmail.com">connect.polash@gmail.com</a>
 			</div>
 		</div>
 	</footer>
