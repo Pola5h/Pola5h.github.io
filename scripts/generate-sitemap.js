@@ -94,6 +94,24 @@ function collectCandidateFiles(rootDir) {
     path.join(rootDir, 'services', 'index.html')
   ];
 
+  // Scan top-level landing/product pages (e.g. /bumpex/, /storelens/)
+  const IGNORED_TOP_DIRS = new Set([
+    'assets', 'blog', 'services', 'scripts', 'node_modules', '_partials', '_site', 'rss'
+  ]);
+  for (const entry of fs.readdirSync(rootDir, { withFileTypes: true })) {
+    if (
+      entry.isDirectory() &&
+      !entry.name.startsWith('.') &&
+      !entry.name.startsWith('polash.link-Performance-on-Search-') &&
+      !IGNORED_TOP_DIRS.has(entry.name)
+    ) {
+      const landingIndex = path.join(rootDir, entry.name, 'index.html');
+      if (fs.existsSync(landingIndex)) {
+        files.push(landingIndex);
+      }
+    }
+  }
+
   // Scan all blog posts: /blog/*/index.html
   const blogDir = path.join(rootDir, 'blog');
   if (fs.existsSync(blogDir)) {
@@ -149,8 +167,8 @@ function generateSitemap() {
       continue;
     }
 
-    // Skip redirect stubs (e.g. meta refresh or window.location)
-    if (content.includes('http-equiv="refresh"') && content.includes('window.location')) {
+    // Skip redirect stubs (e.g. meta refresh)
+    if (content.includes('http-equiv="refresh"')) {
       continue;
     }
 
@@ -172,8 +190,9 @@ function generateSitemap() {
     let priority = '0.7';
     let changefreq = 'monthly';
     if (loc.match(/^https?:\/\/[^/]+\/?$/)) { priority = '1.0'; changefreq = 'weekly'; }
-    else if (loc.includes('/services/') && !loc.match(/\/services\/.+\//)) { priority = '0.8'; changefreq = 'monthly'; }
+    else if (loc.includes('/services/') && !loc.match(/\/services\/.+\//)) { priority = '0.9'; changefreq = 'weekly'; }
     else if (loc.match(/\/blog\/?$/)) { priority = '0.8'; changefreq = 'weekly'; }
+    else if (!loc.includes('/blog/')) { priority = '0.8'; changefreq = 'monthly'; }
 
     entries.push({ loc, lastmod, priority, changefreq, file: relativePath });
   }
