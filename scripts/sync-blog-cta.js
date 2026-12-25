@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 const BLOG_DIR = path.join(ROOT, 'blog');
 
 const OLD_CTA = '<div class="cta-band__actions"><a class="btn btn--solid" href="/services/">Engineering Services</a><a class="btn btn--line" href="/#contact">Get in Touch</a></div>';
-const NEW_CTA = '<div class="cta-band__actions"><button type="button" class="btn btn--solid" data-open-chat>Chat now</button><a class="btn btn--line" href="/services/">Engineering Services</a><a class="btn btn--line" href="https://wa.me/Pola5h?text=Hi%20Polash%2C%20I%20found%20your%20blog%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp</a></div>';
+const NEW_CTA = '<div class="cta-band__actions"><button type="button" class="btn btn--solid" data-open-chat>Chat now</button><a class="btn btn--line" href="/services/">Engineering Services</a><a class="btn btn--line" href="https://wa.me/pola5h?text=Hi%20Polash%2C%20I%20found%20your%20blog%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp</a></div>';
 
 const OLD_JOB = '"jobTitle":"Backend Software Engineer & SaaS Architect"';
 const NEW_JOB = '"jobTitle":"Custom Software Engineer & Backend Architect"';

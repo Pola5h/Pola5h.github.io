@@ -1191,7 +1191,7 @@
               btn.setAttribute('data-orig-href', btn.getAttribute('href') || '');
               btn.setAttribute('data-orig-text', btn.textContent);
             }
-            btn.setAttribute('href', 'https://wa.me/Pola5h?text=' + encodeURIComponent('Hi Polash, I would like to discuss a project.'));
+            btn.setAttribute('href', 'https://wa.me/pola5h?text=' + encodeURIComponent('Hi Polash, I would like to discuss a project.'));
             btn.setAttribute('target', '_blank');
             btn.setAttribute('rel', 'noopener noreferrer');
             btn.textContent = 'Chat on WhatsApp';
@@ -1413,7 +1413,7 @@
             return;
           }
           e.preventDefault();
-          window.open('https://wa.me/Pola5h?text=' + encodeURIComponent('Hi Polash, I would like to discuss a project.'), '_blank', 'noopener,noreferrer');
+          window.open('https://wa.me/pola5h?text=' + encodeURIComponent('Hi Polash, I would like to discuss a project.'), '_blank', 'noopener,noreferrer');
           return;
         }
         e.preventDefault();
