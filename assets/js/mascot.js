@@ -999,7 +999,7 @@
         clearTimeout(bubbleTimer);
         mascot.classList.remove('is-talking');
         if (ctaBtn.getAttribute('data-action') === 'whatsapp') {
-          window.open('https://wa.me/8801791296967?text=' + encodeURIComponent('Hi Polash, I would like to discuss a project.'), '_blank', 'noopener,noreferrer');
+          window.open('https://wa.me/Pola5h?text=' + encodeURIComponent('Hi Polash, I would like to discuss a project.'), '_blank', 'noopener,noreferrer');
           return;
         }
         const toggleBtn = document.getElementById('live-chat-toggle');
