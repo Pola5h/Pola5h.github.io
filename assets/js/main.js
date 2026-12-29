@@ -951,21 +951,43 @@
       toggleBtn.appendChild(unreadBadge);
     }
 
+    var baseDocTitle = document.title;
     function updateUnreadUI() {
-      if (!unreadBadge) return;
       var isOpen = widget.classList.contains('is-open');
-      if (isOpen || unreadCount <= 0) {
+      var isTabHidden = !!document.hidden;
+      if ((isOpen && !isTabHidden) || unreadCount <= 0) {
         unreadCount = 0;
-        unreadBadge.hidden = true;
-        unreadBadge.textContent = '';
+        if (unreadBadge) {
+          unreadBadge.hidden = true;
+          unreadBadge.textContent = '';
+        }
+        if (document.title !== baseDocTitle) {
+          document.title = baseDocTitle;
+        }
       } else {
-        unreadBadge.hidden = false;
-        unreadBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+        if (unreadBadge) {
+          if (isOpen) {
+            unreadBadge.hidden = true;
+            unreadBadge.textContent = '';
+          } else {
+            unreadBadge.hidden = false;
+            unreadBadge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+          }
+        }
+        var label = unreadCount === 1 ? 'New message' : 'New messages';
+        document.title = '(' + unreadCount + ') ' + label + ' · ' + baseDocTitle;
       }
       try {
-        document.dispatchEvent(new CustomEvent('chat:unread', { detail: { count: unreadCount, isOpen: isOpen } }));
+        document.dispatchEvent(new CustomEvent('chat:unread', { detail: { count: isOpen ? 0 : unreadCount, isOpen: isOpen } }));
       } catch (e) {}
     }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && unreadCount > 0 && widget.classList.contains('is-open')) {
+        unreadCount = 0;
+        updateUnreadUI();
+      }
+    });
     function getStoredSession() {
       try {
         var s = localStorage.getItem(STORAGE_KEY);
@@ -1239,7 +1261,7 @@
       var msgEl = appendMessage('polash', text, timestamp, msgId, true);
       if (msgEl) {
         playNotificationChime();
-        if (!isOpen) {
+        if (!isOpen || document.hidden) {
           unreadCount++;
           updateUnreadUI();
         }
