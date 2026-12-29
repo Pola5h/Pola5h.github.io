@@ -51,8 +51,10 @@
     });
   }
 
-  // Kick off preload immediately upon script execution (mascot.js runs deferred)
-  warmUpMascotSprites();
+  // Skip sprite preloading on mobile where mascot is hidden
+  if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) {
+    warmUpMascotSprites();
+  }
 
   const REACTIONS = [
     'blink',
@@ -527,7 +529,7 @@
     if (!document.querySelector('link[href*="mascot.css"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = '/assets/css/mascot.css?v=5';
+      link.href = '/assets/css/mascot.css?v=6';
       document.head.appendChild(link);
     }
   }
@@ -900,8 +902,9 @@
       }, duration || 6000);
     }
 
-    // Friendly Context-Aware first-visit greeting per page
+    // Friendly Context-Aware first-visit greeting per page (desktop only)
     function greetFirstVisit() {
+      if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) return;
       try {
         const cleanPath = window.location.pathname.replace(/\/$/, '') || '/';
         const sessionKey = 'mascot_greeted_' + cleanPath;
