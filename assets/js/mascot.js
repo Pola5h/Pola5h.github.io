@@ -529,7 +529,7 @@
     if (!document.querySelector('link[href*="mascot.css"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = '/assets/css/mascot.css?v=6';
+      link.href = '/assets/css/mascot.css?v=7';
       document.head.appendChild(link);
     }
   }

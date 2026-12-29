@@ -353,6 +353,22 @@ body:has(.live-chat.is-open) .page-mascot__tooltip,
   z-index: 9999;
 }
 
+/* Smooth entrance when Live Chat becomes visible after config check */
+@keyframes liveChatLauncherIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.live-chat.live-chat--ready .live-chat__launcher {
+  animation: liveChatLauncherIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Live Chat launcher stays visible on bottom-right; back-to-top sits neatly above it */
 .back-to-top {
   right: 1.75rem;

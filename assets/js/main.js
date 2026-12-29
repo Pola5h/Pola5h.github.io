@@ -1186,13 +1186,19 @@
       } catch (e) {}
     }
 
-    var isChatVisible = true;
-    function updateVisibilityUI(visibility) {
-      isChatVisible = (visibility !== 'hidden');
+    var VISIBILITY_CACHE_KEY = 'polash_chat_vis_v1';
+    var isChatVisible = false;
+    function updateVisibilityUI(visibility, fromCache) {
+      var normalized = (visibility === 'hidden') ? 'hidden' : 'visible';
+      isChatVisible = (normalized !== 'hidden');
+      if (!fromCache) {
+        try { localStorage.setItem(VISIBILITY_CACHE_KEY, normalized); } catch (e) {}
+      }
 
       if (widget) {
         if (!isChatVisible) {
           widget.classList.add('live-chat--hidden');
+          widget.classList.remove('live-chat--ready');
           widget.setAttribute('hidden', '');
           widget.style.display = 'none';
           if (widget.classList.contains('is-open')) {
@@ -1200,6 +1206,7 @@
           }
         } else {
           widget.classList.remove('live-chat--hidden');
+          widget.classList.add('live-chat--ready');
           widget.removeAttribute('hidden');
           widget.style.display = '';
         }
@@ -1329,9 +1336,7 @@
         .then(function (res) { return res.json(); })
         .then(function (cfg) {
           if (cfg) {
-            if (cfg.visibility) {
-              updateVisibilityUI(cfg.visibility);
-            }
+            updateVisibilityUI(cfg.visibility || 'visible', false);
             if (cfg.status) {
               updateAvailabilityUI(cfg.status);
             }
@@ -1620,6 +1625,13 @@
 
     // Live relative timestamp auto-updater
     setInterval(updateRelativeTimestamps, 30000);
+
+    // Restore cached visibility only if previously confirmed visible (prevents FOUC when hidden)
+    try {
+      if (localStorage.getItem(VISIBILITY_CACHE_KEY) === 'visible') {
+        updateVisibilityUI('visible', true);
+      }
+    } catch (e) {}
 
     // Load availability status and subscribe to realtime updates
     fetchConfig();
